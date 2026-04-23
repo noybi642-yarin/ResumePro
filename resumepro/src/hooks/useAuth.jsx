@@ -10,11 +10,13 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    const timeout = setTimeout(() => setLoading(false), 5000)
     const unsub = onAuthStateChanged(auth, (u) => {
+      clearTimeout(timeout)
       setUser(u)
       setLoading(false)
     })
-    return unsub
+    return () => { clearTimeout(timeout); unsub() }
   }, [])
 
   const loginWithGoogle = () => signInWithPopup(auth, googleProvider)
