@@ -1,0 +1,15 @@
+// firestore.rules
+// Upload this in Firebase Console → Firestore → Rules
+// It ensures each user can only read/write their own resumes.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /resumes/{resumeId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.userId;
+    }
+  }
+}

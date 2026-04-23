@@ -1,0 +1,91 @@
+/* src/pages/Dashboard.module.css */
+.page { padding: 32px 24px; min-height: calc(100vh - 56px); }
+.inner { max-width: 1100px; margin: 0 auto; }
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin-bottom: 4px;
+}
+.sub { font-size: 14px; color: var(--text-2); }
+
+.loadWrap {
+  display: flex;
+  justify-content: center;
+  padding: 60px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-2);
+}
+.emptyIcon { font-size: 48px; margin-bottom: 16px; }
+.empty h2 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.empty p  { font-size: 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.resumeCard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.resumeCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.cardPreview {
+  height: 170px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.previewLines { display: flex; flex-direction: column; gap: 6px; }
+.previewName  { height: 12px; width: 55%; background: #1e293b; border-radius: 3px; }
+.previewTitle { height: 8px; width: 38%; background: #94a3b8; border-radius: 3px; }
+.previewLine  { height: 6px; background: #e2e8f0; border-radius: 3px; }
+.previewSection { height: 8px; width: 30%; background: #cbd5e1; border-radius: 3px; margin-top: 6px; }
+
+.cardHover {
+  position: absolute;
+  inset: 0;
+  background: rgba(15,23,42,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.resumeCard:hover .cardHover { opacity: 1; }
+
+.cardInfo { padding: 14px 16px; }
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.cardName  { font-size: 14px; font-weight: 700; }
+.cardTitle { font-size: 12px; color: var(--text-2); margin-bottom: 6px; min-height: 18px; }
+.cardDate  { font-size: 11px; color: var(--text-3); margin-bottom: 12px; }
+.cardActions { display: flex; gap: 7px; }
